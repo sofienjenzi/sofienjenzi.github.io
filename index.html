@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofien Jenzi Portfolio</title>
+<meta name="description" content="Sofien Jenzi, Business Intelligence engineer: data warehousing, ETL, Power BI, Machine Learning and Graph-RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a confident personal site for recruiters: precise, alive, never noisy
+   IDEA the portfolio behaves like a running data platform: data flows from skills (dimensions) into the profile (fact table), pipelines animate, figures count up
+   PICTURE a live star schema in the night hero, with data packets travelling along its edges; each project carries a sliding gallery of real screenshots
+   COLOUR night #070b1a hero, electric cobalt #3d63ff, coral #ff5d47 accent for live data, white panels by day, #0b1022 by night
+   TYPE Space Grotesk 700 for titles and figures + Inter for text
+   LAYOUT laptop: hero text left with schema right, then stats strip, filterable project cards (gallery beside specs), skills, timeline, contact; phone: one column, schema under the title */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0e1f);--ink:light-dark(#0b0f1e,#e9ecf8);--mute:light-dark(#4b5368,#a2aac4);--zone:light-dark(#f2f5ff,#11172f);--panel:light-dark(#ffffff,#0e1428);--line:light-dark(#dde3f5,#232b4a);--blue:light-dark(#2448e6,#6f8cff);--coral:#ff5d47;--night:#070b1a;--cob:#3d63ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.2vw,48px);text-wrap:balance}
+h3{font-size:clamp(22px,2.4vw,28px);text-wrap:balance}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:10px}
+.lead{color:var(--mute);max-width:66ch;margin-top:14px;font-size:17px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cob),var(--coral));z-index:60}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:0 max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent;color:#fff}
+.nav.on{background:color-mix(in srgb,var(--night) 82%,transparent);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;color:#fff;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--cob);display:grid;place-items:center;font-style:normal;font-size:13px}
+.nav a.l{color:#fff;opacity:.78;text-decoration:none;font-size:15px;padding:10px 0;position:relative}
+.nav a.l:hover,.nav a.l.act{opacity:1}
+.nav a.l.act::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--coral);border-radius:2px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;font:600 13px Inter,sans-serif;min-height:34px;min-width:40px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+.hero{background:radial-gradient(1200px 600px at 85% 20%,rgba(61,99,255,.28),transparent 60%),radial-gradient(700px 500px at 10% 110%,rgba(255,93,71,.16),transparent 60%),var(--night);color:#fff;padding-top:120px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.hi{font-size:18px;opacity:.8;margin-bottom:14px}
+.hero h1{font-size:clamp(46px,6.6vw,86px)}
+.rot{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin:18px 0 18px;min-height:1.3em}
+.rot span{color:var(--coral)}
+.rot b{display:inline-block;width:2px;height:1em;background:#fff;margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pitch{max-width:58ch;opacity:.86;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);color:#fff;background:transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:#fff}
+.btn.solid{background:var(--cob);border-color:var(--cob)}
+.btn.solid:hover{background:#5476ff}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;opacity:.9}
+.open i{width:10px;height:10px;border-radius:50%;background:#3ee08f;box-shadow:0 0 0 0 rgba(62,224,143,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(62,224,143,0)}100%{box-shadow:0 0 0 0 rgba(62,224,143,0)}}
+.fig{position:relative;height:clamp(440px,40vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;margin-top:48px}
+.stats>div{background:rgba(7,11,26,.72);padding:22px 24px}
+.stats .num{font-size:clamp(32px,3.8vw,46px);color:#fff}
+.stats span{display:block;font-size:14px;opacity:.75;margin-top:6px;line-height:1.4}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.filters button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{min-height:1.6em;margin-top:12px;color:var(--mute);font-size:15px}
+.note button{border:0;background:none;color:var(--blue);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 0 0 8px;text-decoration:underline}
+.plist{display:flex;flex-direction:column;gap:32px;margin-top:22px}
+.pc{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;transition:opacity .35s,transform .35s,box-shadow .35s}
+.pc::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--cob) 10%,transparent),transparent 45%);pointer-events:none;opacity:0;transition:opacity .3s}
+.pc:hover::before{opacity:1}
+.pc:hover{box-shadow:0 24px 60px -30px rgba(36,72,230,.45)}
+.pc.hide{display:none}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.gal{position:relative;background:var(--zone);border-right:1px solid var(--line);padding:22px}
+.gin{position:sticky;top:90px;display:flex;flex-direction:column;gap:12px}
+.view{position:relative;border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px var(--line);aspect-ratio:16/10;cursor:zoom-in;border:0;padding:0;width:100%}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.02);transition:opacity .6s,transform .9s}
+.view img.on{opacity:1;transform:scale(1)}
+.gnav{display:flex;align-items:center;gap:10px}
+.gnav .cap{flex:1;font-size:14px;color:var(--mute);line-height:1.4;margin:0}
+.arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px;display:grid;place-items:center;flex:none}
+.arr:hover{border-color:var(--blue);color:var(--blue)}
+.dots{display:flex;gap:6px}
+.dots button{width:26px;height:6px;border-radius:3px;border:0;background:var(--line);padding:0;cursor:pointer;position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;width:0;background:var(--blue)}
+.dots button.on::after{animation:fill var(--dur,5s) linear forwards}
+.dots button.done::after{width:100%}
+.paused .dots button.on::after{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.pipe{height:100%;min-height:300px;display:flex;align-items:center}
+.pipe svg{width:100%;height:100%}
+.info{padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+.tag{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.tag b{color:var(--coral);font-weight:600}
+.q{font-size:16px;color:var(--mute);margin:0}
+.info ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.info li{position:relative;padding-left:22px}
+.info li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.figs div{background:var(--zone);border-radius:12px;padding:12px 12px 10px}
+.figs .num{font-size:clamp(22px,2vw,26px);color:var(--blue);white-space:nowrap}
+.figs span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--zone);border:1px solid var(--line)}
+.chips span.hit{background:var(--blue);color:#fff;border-color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:16px}
+.links a{font-weight:600;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.links a:hover{text-decoration:underline}
+.alt{background:var(--zone)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.sg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sg h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.sg h3 i{width:10px;height:10px;border-radius:3px;background:var(--blue);transform:rotate(45deg)}
+.sg p{color:var(--mute);font-size:14.5px;margin:8px 0 14px}
+.sg .chips button{font:500 13.5px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;background:var(--zone);border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:all .2s}
+.sg .chips button:hover{border-color:var(--blue);color:var(--blue)}
+.sg .chips button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.sg .chips button:disabled{cursor:default;opacity:.75}
+.sg .chips button:disabled:hover{border-color:var(--line);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.tl{position:relative;margin-top:32px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fillbar{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--cob),var(--coral));transition:height .2s linear}
+.ti{position:relative;padding-bottom:26px}
+.ti::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--blue)}
+.ti .d{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--blue);font-size:15px;white-space:nowrap}
+.ti b{display:block;font-size:18px;margin-top:2px}
+.ti span{color:var(--mute);font-size:15px}
+.way{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.way div{background:var(--zone);border-radius:14px;padding:18px 20px}
+.way b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+.way span{color:var(--mute);font-size:15px}
+blockquote{margin:0;font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.3;border-left:3px solid var(--coral);padding-left:16px}
+.contact{background:radial-gradient(800px 400px at 80% 0%,rgba(61,99,255,.35),transparent 60%),var(--night);color:#fff}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact .lead{color:rgba(255,255,255,.78)}
+.crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.crow a,.crow div{display:block;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px 22px;color:#fff;text-decoration:none;background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.crow a:hover{border-color:#fff;transform:translateY(-3px)}
+.crow span{display:block;font-size:14px;opacity:.7}
+.crow b{font-size:17px;overflow-wrap:anywhere}
+.crow .btn{margin-top:12px;min-height:40px;font-size:14px}
+footer{background:var(--night);color:rgba(255,255,255,.65);font-size:14px;padding:22px max(5vw,16px);border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+dialog{border:0;padding:0;max-width:min(1400px,94vw);background:#0b0f1e;border-radius:14px;color:#fff}
+dialog::backdrop{background:rgba(5,8,20,.86);backdrop-filter:blur(4px)}
+dialog img{max-height:82vh;width:auto;margin:auto}
+dialog form{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:14px}
+dialog button{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;cursor:pointer;font:600 14px Inter,sans-serif}
+@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+@keyframes rise{from{opacity:.001;transform:translateY(40px)}to{opacity:1;transform:none}}
+.edge{stroke-dasharray:700;animation:draw 1.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.node{transition:transform .3s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.edge,.rot b,.open i{animation:none!important}.view img{transition:none}.btn:hover,.crow a:hover{transform:none}}
+@media(max-width:980px){.gin{position:static}.pgrid{grid-template-columns:minmax(0,1fr)}.gal{border-right:0;border-bottom:1px solid var(--line)}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.nav a.l{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.crow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{height:660px}.sk{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.info{padding:20px}.gal{padding:14px}.hero{padding-top:96px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><i>SJ</i>Sofien Jenzi</a>
+  <a class="l" href="#projects" data-i="nProjects">Projects</a>
+  <a class="l" href="#skills" data-i="nSkills">Skills</a>
+  <a class="l" href="#journey" data-i="nJourney">Journey</a>
+  <a class="l" href="#contact" data-i="nContact">Contact</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="bEN" aria-pressed="true">EN</button><button type="button" id="bFR" aria-pressed="false">FR</button></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <p class="hi" data-i="hi">Hi, I'm</p>
+      <h1>Sofien Jenzi</h1>
+      <p class="rot" aria-live="polite"><span id="rot">Business Intelligence Engineer</span><b aria-hidden="true"></b></p>
+      <p class="pitch" data-i="pitch">Business Intelligence engineering student at ESPRIT. I build end-to-end decision pipelines: data integration (ETL), star-schema data warehouses and Power BI dashboards, then Machine Learning models and LLMs plugged into the same data.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects" data-i="ctaProjects">View my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/sofien-jenzi-52802331a/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/sofienjenzi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+      <p class="open"><i></i><span data-i="open">Open to internships and junior roles · Tunisia</span></p>
+    </div>
+    <div class="fig" id="schema" role="img" aria-label="Animated star schema: the profile at the centre, fed by six skill dimensions"><svg></svg></div>
+  </div>
+  <div class="stats" id="stats">
+    <div><div class="num" data-to="10">10</div><span data-i="s1">BI dashboards delivered during my internship</span></div>
+    <div><div class="num" data-to="23">23</div><span data-i="s2">tables in my logistics data warehouse (13 dimensions, 10 facts)</span></div>
+    <div><div class="num" data-to="0.76" data-d="2">0.76</div><span data-i="s3">macro F1 for cyber-incident classification</span></div>
+    <div><div class="num" data-to="0.719" data-d="3">0.719</div><span data-i="s4">test F1 of my road-obstacle segmentation model</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="projects"><div class="wrap">
+  <p class="kick rv" data-i="kProjects">Selected work</p>
+  <h2 class="rv" data-i="hProjects">Projects that go from raw data to decisions</h2>
+  <p class="lead rv" data-i="lProjects">From an internship in industry to engineering projects at ESPRIT. Every figure comes from the project's defence or notebooks. Click a screenshot to enlarge it.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <p class="note" id="note" aria-live="polite"></p>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <p class="kick rv" data-i="kSkills">Toolbox</p>
+  <h2 class="rv" data-i="hSkills">Skills, each tied to real projects</h2>
+  <p class="lead rv" data-i="lSkills">Click a skill to see the projects where I used it.</p>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band" id="journey"><div class="wrap two">
+  <div>
+    <p class="kick rv" data-i="kJourney">Journey</p>
+    <h2 class="rv" data-i="hJourney">Education and experience</h2>
+    <div class="tl" id="tl"><div class="fillbar" id="fillbar"></div></div>
+  </div>
+  <div>
+    <p class="kick rv" data-i="kWay">How I work</p>
+    <blockquote class="rv" data-i="quote">"A dashboard is only as good as the data foundation beneath it."</blockquote>
+    <div class="way" id="way"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 data-i="hContact">Let's build something with data.</h2>
+  <p class="lead" data-i="lContact">Looking for a BI profile who can go from the data source to the dashboard and the predictive model? I'd be glad to talk.</p>
+  <div class="crow">
+    <div><span>Email</span><b>soufienjenzi09@gmail.com</b><br><button class="btn" id="copy" type="button" data-i="copy">Copy address</button></div>
+    <a href="https://www.linkedin.com/in/sofien-jenzi-52802331a/"><span>LinkedIn</span><b>sofien-jenzi-52802331a</b></a>
+    <a href="https://github.com/sofienjenzi"><span>GitHub</span><b>github.com/sofienjenzi</b></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Sofien Jenzi</span><span data-i="foot">Business Intelligence · Data Engineering · Machine Learning</span></div></footer>
+
+<dialog id="box"><img id="boxImg" alt=""><form method="dialog"><span id="boxCap"></span><button data-i="close">Close</button></form></dialog>
+
+<script>
+{
+const GH="https://github.com/sofienjenzi";
+const STR={
+en:{nProjects:"Projects",nSkills:"Skills",nJourney:"Journey",nContact:"Contact",hi:"Hi, I'm",pitch:"Business Intelligence engineering student at ESPRIT. I build end-to-end decision pipelines: data integration (ETL), star-schema data warehouses and Power BI dashboards, then Machine Learning models and LLMs plugged into the same data.",ctaProjects:"View my projects",open:"Open to internships and junior roles · Tunisia",s1:"BI dashboards delivered during my internship",s2:"tables in my logistics data warehouse (13 dimensions, 10 facts)",s3:"macro F1 for cyber-incident classification",s4:"test F1 of my road-obstacle segmentation model",kProjects:"Selected work",hProjects:"Projects that go from raw data to decisions",lProjects:"From an internship in industry to engineering projects at ESPRIT. Every figure comes from the project's defence or notebooks. Click a screenshot to enlarge it.",kSkills:"Toolbox",hSkills:"Skills, each tied to real projects",lSkills:"Click a skill to see the projects where I used it.",kJourney:"Journey",hJourney:"Education and experience",kWay:"How I work",quote:"“A dashboard is only as good as the data foundation beneath it.”",hContact:"Let's build something with data.",lContact:"Looking for a BI profile who can go from the data source to the dashboard and the predictive model? I'd be glad to talk.",copy:"Copy address",copied:"Copied",foot:"Business Intelligence · Data Engineering · Machine Learning",close:"Close",roles:["Business Intelligence Engineer","Data Engineer","Machine Learning Engineer"],all:"All",showing:"Projects using",reset:"Show all",problem:"Challenge",code:"Code on GitHub",fact:"fact_profile",factRows:["Sofien Jenzi","BI engineering student · ESPRIT","2 internships · 5 projects"]},
+fr:{nProjects:"Projets",nSkills:"Compétences",nJourney:"Parcours",nContact:"Contact",hi:"Bonjour, je suis",pitch:"Élève-ingénieur en Business Intelligence à ESPRIT. Je construis des chaînes décisionnelles de bout en bout : intégration des données (ETL), entrepôts de données en étoile et tableaux de bord Power BI, puis modèles de Machine Learning et LLM branchés sur les mêmes données.",ctaProjects:"Voir mes projets",open:"Ouvert aux stages et postes juniors · Tunisie",s1:"tableaux de bord BI livrés pendant mon stage",s2:"tables dans mon Data Warehouse logistique (13 dimensions, 10 faits)",s3:"F1 macro pour la classification d'incidents cyber",s4:"F1 de test de mon modèle de segmentation d'obstacles routiers",kProjects:"Réalisations",hProjects:"Des projets qui vont de la donnée brute à la décision",lProjects:"D'un stage en entreprise aux projets d'ingénieur à ESPRIT. Chaque chiffre vient de la soutenance ou des notebooks du projet. Cliquez sur une capture pour l'agrandir.",kSkills:"Boîte à outils",hSkills:"Des compétences, chacune liée à de vrais projets",lSkills:"Cliquez sur une compétence pour voir les projets où je l'ai utilisée.",kJourney:"Parcours",hJourney:"Formation et expérience",kWay:"Ma façon de travailler",quote:"« La qualité d'un tableau de bord dépend d'abord de la qualité du socle de données. »",hContact:"Construisons quelque chose avec la donnée.",lContact:"Vous cherchez un profil BI capable d'aller de la source de données jusqu'au tableau de bord et au modèle prédictif ? Écrivez-moi.",copy:"Copier l'adresse",copied:"Adresse copiée",foot:"Business Intelligence · Data Engineering · Machine Learning",close:"Fermer",roles:["Ingénieur Business Intelligence","Data Engineer","Ingénieur Machine Learning"],all:"Tous",showing:"Projets utilisant",reset:"Tout afficher",problem:"Problème",code:"Code sur GitHub",fact:"fait_profil",factRows:["Sofien Jenzi","élève-ingénieur BI · ESPRIT","2 stages · 5 projets"]}
+};
+const CATS=[["all",null],["bi",{en:"BI & Data",fr:"BI & Data"}],["ai",{en:"AI & NLP",fr:"IA & NLP"}],["cv",{en:"Computer vision",fr:"Vision par ordinateur"}],["ops",{en:"DevOps & MLOps",fr:"DevOps & MLOps"}]];
+const dims=[
+ {id:"bi",t:{en:"Business Intelligence",fr:"Business Intelligence"},f:["Power BI","DAX","Power Query"]},
+ {id:"de",t:{en:"Data Engineering",fr:"Data Engineering"},f:["ETL / ELT","Data Warehouse","SQL"]},
+ {id:"ml",t:{en:"Machine Learning",fr:"Machine Learning"},f:["scikit-learn","XGBoost","LightGBM"]},
+ {id:"dl",t:{en:"Deep Learning",fr:"Deep Learning"},f:["PyTorch","SegFormer","TensorFlow"]},
+ {id:"nlp",t:{en:"NLP & LLM",fr:"NLP & LLM"},f:["GLiNER","FAISS","Graph-RAG"]},
+ {id:"ops",t:{en:"DevOps & MLOps",fr:"DevOps & MLOps"},f:["Docker","Airflow","MLflow"]}
+];
+const P=[
+ {id:"bi",cat:["bi","ai"],t:{en:"Logistics & transport BI platform",fr:"Plateforme BI logistique et transport"},
+  tag:{en:"Engineering internship · iTesLab · Jun – Aug 2026",fr:"Stage ingénieur · iTesLab · juin – août 2026"},
+  q:{en:"Logistics data existed but was scattered across ERP, WMS, TMS and spreadsheets. How do you centralise it into reliable KPIs, serve it in interactive dashboards and add predictive features?",fr:"Les données logistiques existaient mais étaient dispersées entre ERP, WMS, TMS et fichiers. Comment les centraliser en KPI fiables, les restituer dans des tableaux de bord interactifs et y ajouter des fonctions prédictives ?"},
+  b:{en:["Python ETL pipeline enriched with public APIs (Open-Meteo, OSRM, Nager.Date, World Bank), with a data-quality audit.","Star-schema data warehouse covering sales, purchasing, inventory, deliveries, transport, maintenance, incidents and satisfaction.","Ten business dashboards in React served by a Flask API, modelled on Power BI: KPIs, gauges, filters by country, period and customer.","Four predictive modules: delivery time, predictive maintenance, customer segmentation and margin segment.","NovaRAG: ask the warehouse questions in plain language (RAG, read-only Text-to-SQL, hybrid mode) with a local LLM."],fr:["Pipeline ETL Python enrichi par des API publiques (Open-Meteo, OSRM, Nager.Date, Banque mondiale), avec audit de qualité des données.","Data Warehouse en étoile : ventes, achats, stocks, livraisons, transport, maintenance, incidents et satisfaction.","Dix tableaux de bord métier en React servis par une API Flask, sur le modèle de Power BI : KPI, jauges, filtres par pays, période et client.","Quatre modules prédictifs : délai de livraison, maintenance prédictive, segmentation clients et segment de marge.","NovaRAG : interroger l'entrepôt en langage naturel (RAG, Text-to-SQL en lecture seule, mode hybride) avec un LLM local."]},
+  f:[["13",{en:"shared dimensions",fr:"dimensions partagées"}],["10",{en:"fact tables",fr:"tables de faits"}],["10",{en:"dashboards",fr:"tableaux de bord"}],["4",{en:"ML models",fr:"modèles ML"}]],
+  s:["Python","Pandas","SQL","SQLite","Flask","React","scikit-learn","XGBoost","LightGBM","Power BI","DAX","Ollama","ChromaDB"],
+  i:[["bi-dashboard",{en:"Executive dashboard: revenue, margin, on-time delivery, sales and delays by country",fr:"Tableau de bord exécutif : CA, marge, ponctualité, ventes et retards par pays"}],["bi-ml",{en:"Delivery-time prediction module",fr:"Module de prédiction du délai de livraison"}],["bi-novarag",{en:"NovaRAG: a plain-language question answered through the SQL route",fr:"NovaRAG : question en langage naturel traitée par le parcours SQL"}]],
+  l:GH+"/logisticandtransport"},
+ {id:"cyber",cat:["ai"],t:{en:"CyberQA: NLP, graphs and Graph-RAG",fr:"CyberQA : NLP, graphes et Graph-RAG"},
+  tag:{en:"Engineering project · ESPRIT",fr:"Projet d'ingénieur · ESPRIT"},
+  q:{en:"Use 2,411 expert question/answer pairs on cybersecurity to classify incidents, extract entities and answer questions with cited sources.",fr:"Exploiter 2 411 paires question / réponse d'experts en cybersécurité pour classer les incidents, extraire les entités et répondre aux questions en citant les sources."},
+  b:{en:["Cleaning: from 2,411 raw pairs to 2,300 reliable documents (duplicates, reasoning tags, off-topic pairs removed).","Seven-class incident classification with weak labelling, then TF-IDF and logistic regression, evaluated on a hand-checked test set.","Entity extraction with regex, a dictionary and GLiNER: CVEs, IPs, malware, software, MITRE techniques.","Bipartite incident–entity graph, Louvain communities and exploratory GCN node classification.","Graph-RAG: the graph or FAISS selects the context, Llama 3.2 answers through Ollama; Streamlit app deployable with Docker Compose."],fr:["Nettoyage : de 2 411 paires brutes à 2 300 documents fiables (doublons, balises de raisonnement, paires hors sujet).","Classification en sept catégories par étiquetage faible, puis TF-IDF et régression logistique, évaluée sur un test relu à la main.","Extraction d'entités par regex, dictionnaire et GLiNER : CVE, IP, malwares, logiciels, techniques MITRE.","Graphe biparti incident–entité, communautés de Louvain et classification de nœuds par GCN (exploratoire).","Graph-RAG : le graphe ou FAISS choisit le contexte, Llama 3.2 répond via Ollama ; application Streamlit déployable avec Docker Compose."]},
+  f:[["0.76",{en:"macro F1, 7 classes",fr:"F1 macro, 7 classes"}],["2,276",{en:"distinct entities",fr:"entités distinctes"}],["4,163",{en:"graph nodes",fr:"nœuds du graphe"}],["18",{en:"attack communities",fr:"communautés"}]],
+  s:["Python","scikit-learn","Sentence-BERT","GLiNER","NetworkX","PyTorch Geometric","FAISS","Graph-RAG","Ollama","Streamlit","Docker"],
+  i:[["cyber-qa",{en:"Graph-mode Q&A: attacks similar to pass-the-hash, with sources",fr:"Question-réponse en mode graphe : attaques similaires à pass-the-hash, avec sources"}],["cyber-graph",{en:"Entity co-occurrence graph coloured by community",fr:"Graphe de co-occurrence des entités, coloré par communauté"}],["cyber-classif",{en:"Live classification of an incident description",fr:"Classification en direct d'un texte d'incident"}]],
+  l:""},
+ {id:"road",cat:["ai","cv"],t:{en:"Road obstacle detection with deep learning",fr:"Détection d'obstacles routiers par Deep Learning"},
+  tag:{en:"Engineering project · ESPRIT",fr:"Projet d'ingénieur · ESPRIT"},
+  q:{en:"Find any unexpected object on the road (an animal, a rock, a box) down to the pixel, even of a type never seen before, with few false alarms.",fr:"Repérer au pixel près tout objet inattendu sur la chaussée (animal, pierre, carton), même d'un type jamais vu, avec peu de fausses alertes."},
+  b:{en:["Two datasets: RoadAnomaly (60 images) and Lost and Found (2,239 images), with under 1% obstacle pixels.","Seven methods compared: U-Net and DeepLabV3+ from scratch and pre-trained, SegFormer-B0, PatchCore and PaDiM.","Dice + Focal loss, learning rate measured per model, early stopping, threshold chosen on validation.","Robustness tests on degraded images: fog, noise, night and blur.","TorchScript FP16 export (34% faster on CPU) and a Streamlit app with an adjustable threshold."],fr:["Deux jeux de données : RoadAnomaly (60 images) et Lost and Found (2 239 images), avec moins de 1 % de pixels d'obstacle.","Sept méthodes comparées : U-Net et DeepLabV3+ de zéro et pré-entraînés, SegFormer-B0, PatchCore et PaDiM.","Perte Dice + Focal, taux d'apprentissage mesuré par modèle, arrêt précoce, seuil choisi sur la validation.","Tests de robustesse sur images dégradées : brouillard, bruit, nuit et flou.","Export TorchScript FP16 (34 % plus rapide sur CPU) et application Streamlit avec seuil réglable."]},
+  f:[["0.719",{en:"test F1, RoadAnomaly",fr:"F1 test, RoadAnomaly"}],["0.654",{en:"test F1, Lost and Found",fr:"F1 test, Lost and Found"}],["3.7 M",{en:"parameters, 7× lighter",fr:"paramètres, 7× plus léger"}],["772 ms",{en:"per image on CPU",fr:"par image sur CPU"}]],
+  s:["Python","PyTorch","SegFormer","U-Net","DeepLabV3+","PatchCore","TorchScript","Streamlit"],
+  i:[["road-seg",{en:"Detections: blue found, red missed, yellow false alarm",fr:"Détections : bleu détecté, rouge manqué, jaune fausse alerte"}],["road-metrics",{en:"F1, IoU, AUPR and FPR@95TPR for the seven methods",fr:"F1, IoU, AUPR et FPR@95TPR des sept méthodes"}],["road-latency",{en:"SegFormer-B0 inference time on CPU",fr:"Temps d'inférence de SegFormer-B0 sur CPU"}]],
+  l:""},
+ {id:"mob",cat:["bi","ops"],t:{en:"Urban mobility data warehouse",fr:"Data Warehouse mobilité urbaine"},
+  tag:{en:"Academic project · ESPRIT",fr:"Projet académique · ESPRIT"},
+  q:{en:"Build a data platform for urban mobility, from orchestrated ingestion to tracked predictive models.",fr:"Construire une plateforme data sur la mobilité urbaine, de l'ingestion orchestrée aux modèles prédictifs suivis."},
+  b:{en:["PostgreSQL data warehouse for urban mobility data.","Integration pipelines orchestrated with Apache Airflow.","Machine Learning models tracked with MLflow and served through a Flask API.","Containerised with Docker; analysis dashboards in Power BI."],fr:["Data Warehouse PostgreSQL pour les données de mobilité urbaine.","Pipelines d'intégration orchestrés avec Apache Airflow.","Modèles de Machine Learning suivis avec MLflow et servis par une API Flask.","Conteneurisation Docker ; tableaux de bord d'analyse sous Power BI."]},
+  f:[],pipe:["Sources","Airflow","PostgreSQL","ML","MLflow","Flask API"],
+  s:["Python","PostgreSQL","Airflow","MLflow","Flask","Docker","Power BI"],i:[],l:GH+"/urbain_mobility"},
+ {id:"cicd",cat:["ops"],t:{en:"CI/CD and monitoring pipeline",fr:"Chaîne CI/CD et monitoring"},
+  tag:{en:"Academic project · ESPRIT",fr:"Projet académique · ESPRIT"},
+  q:{en:"Automate build, deployment and monitoring of a project-management application.",fr:"Automatiser le build, le déploiement et la supervision d'une application de gestion de projet."},
+  b:{en:["DevOps pipeline for a Spring Boot / Angular application.","Build and deployment automated with Jenkins and Docker.","Service monitoring with Prometheus metrics and Grafana dashboards."],fr:["Chaîne DevOps pour une application Spring Boot / Angular.","Build et déploiement automatisés avec Jenkins et Docker.","Supervision des services avec les métriques Prometheus et des tableaux de bord Grafana."]},
+  f:[],pipe:["Commit","Jenkins","Build","Docker","Deploy","Grafana"],
+  s:["Jenkins","Docker","Prometheus","Grafana","Spring Boot","Angular"],i:[],l:""}
+];
+const SK=[
+ {t:"Business Intelligence",d:{en:"Dashboards, DAX measures, contextual filters",fr:"Tableaux de bord, mesures DAX, filtres contextuels"},c:[["Power BI",["bi","mob"]],["DAX",["bi"]],["Power Query",[]],["KPI design",["bi"]],["Data visualisation",["bi","road","cyber"]]]},
+ {t:"Data Engineering",d:{en:"Star schemas, Python pipelines, data-quality audits",fr:"Schémas en étoile, pipelines Python, audits qualité"},c:[["ETL / ELT",["bi","mob"]],["Data Warehousing",["bi","mob"]],["Dimensional modeling",["bi"]],["SQL",["bi","mob"]],["PostgreSQL",["mob"]],["SQLite",["bi"]],["MySQL",[]]]},
+ {t:"Machine Learning",d:{en:"Regression, classification, segmentation, honest metrics",fr:"Régression, classification, segmentation, métriques adaptées"},c:[["scikit-learn",["bi","cyber"]],["XGBoost",["bi"]],["LightGBM",["bi"]],["Pandas",["bi","cyber"]],["NumPy",["bi","road"]]]},
+ {t:"Deep Learning",d:{en:"Image segmentation, transfer learning, inference optimisation",fr:"Segmentation d'images, transfert, optimisation d'inférence"},c:[["PyTorch",["road"]],["SegFormer",["road"]],["U-Net",["road"]],["DeepLabV3+",["road"]],["TorchScript",["road"]],["TensorFlow",[]]]},
+ {t:"NLP & LLM",d:{en:"Text classification, NER, RAG, Graph-RAG, Text-to-SQL",fr:"Classification de textes, NER, RAG, Graph-RAG, Text-to-SQL"},c:[["GLiNER",["cyber"]],["Sentence-BERT",["cyber"]],["FAISS",["cyber"]],["Graph-RAG",["cyber"]],["Ollama",["bi","cyber"]],["ChromaDB",["bi"]],["NetworkX",["cyber"]],["PyTorch Geometric",["cyber"]]]},
+ {t:"DevOps & MLOps",d:{en:"Orchestration, model tracking, deployment, monitoring",fr:"Orchestration, suivi de modèles, déploiement, supervision"},c:[["Docker",["cyber","mob","cicd"]],["Airflow",["mob"]],["MLflow",["mob"]],["Jenkins",["cicd"]],["Prometheus",["cicd"]],["Grafana",["cicd"]],["Git",["bi","cyber","road","mob","cicd"]]]}
+];
+const TL=[
+ [{en:"2024 – 2027",fr:"2024 – 2027"},{en:"Engineering degree in Business Intelligence",fr:"Cycle ingénieur en Business Intelligence"},{en:"ESPRIT, Tunisia",fr:"ESPRIT, Tunisie"}],
+ [{en:"Jun – Aug 2026",fr:"Juin – août 2026"},{en:"Data Engineering & BI intern",fr:"Stagiaire Data Engineering & BI"},{en:"iTesLab, Tunis · logistics BI platform",fr:"iTesLab, Tunis · plateforme BI logistique"}],
+ [{en:"Feb – May 2024",fr:"Fév. – mai 2024"},{en:"IoT & embedded systems intern",fr:"Stagiaire IoT & systèmes embarqués"},{en:"iTesLab, Tunis · IoT system for logistics (Arduino, ESP32, C/C++)",fr:"iTesLab, Tunis · système IoT logistique (Arduino, ESP32, C/C++)"}],
+ [{en:"2019 – 2024",fr:"2019 – 2024"},{en:"Bachelor's in embedded and mobile systems",fr:"Licence en systèmes embarqués et mobiles"},{en:"ISET Charguia",fr:"ISET Charguia"}],
+ [{en:"Ongoing",fr:"En cours"},{en:"Finance team member",fr:"Membre de l'équipe Finance"},{en:"Rotaract Club Sidi Bou Saïd El Beji",fr:"Rotaract Club Sidi Bou Saïd El Beji"}]
+];
+const WAY=[
+ [{en:"Data before screens",fr:"La donnée avant l'écran"},{en:"Keys and nulls checked, KPIs cross-checked with simple calculations, never an invented value when data is missing.",fr:"Clés et valeurs nulles contrôlées, KPI recoupés par des calculs simples, jamais de valeur inventée quand une donnée manque."}],
+ [{en:"Honest evaluation",fr:"Une évaluation honnête"},{en:"Metrics that fit the problem (F1, IoU, AUPR rather than accuracy on imbalanced classes), tuned on validation, test used once.",fr:"Des métriques adaptées (F1, IoU, AUPR plutôt que l'accuracy sur des classes déséquilibrées), réglage sur la validation, test utilisé une fois."}],
+ [{en:"Short iterations",fr:"Des itérations courtes"},{en:"Scrum-style sprints with MoSCoW priorities, and every decision documented.",fr:"Des sprints inspirés de Scrum, des priorités MoSCoW, et chaque décision documentée."}]
+];
+let L="en";
+try{const s=localStorage.getItem("sj-lang");if(s==="fr"||s==="en")L=s}catch(e){}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const tx=o=>typeof o==="string"?o:o[L];
+const num=v=>L==="fr"?v.replace(/,/g," ").replace(/(\d)\.(\d)/g,"$1,$2"):v;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let filter="all",skill=null;
+
+const pipeSVG=(steps,id)=>{const D="M105,88 H535 V140 Q535,153 522,153 H118 Q105,153 105,166 V218 H535";return `<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${D}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 7" opacity=".7"/>${reduce?"":[0,1.7,3.4].map(b=>`<circle r="7" fill="var(--coral)"><animateMotion dur="5.1s" begin="${b}s" repeatCount="indefinite" path="${D}"/></circle>`).join("")}${steps.map((s,i)=>{const x=20+(i%3)*215,y=i<3?60:190;return `<g><rect x="${x}" y="${y}" width="170" height="56" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/><text x="${x+85}" y="${y+34}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="17" fill="var(--ink)">${esc(s)}</text></g>`}).join("")}</svg>`};
+
+const renderProjects=()=>{
+ document.getElementById("filters").innerHTML=CATS.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k&&!skill}">${esc(k==="all"?STR[L].all:n[L])}</button>`).join("");
+ document.getElementById("plist").innerHTML=P.map((p,k)=>`
+ <article class="pc rv" id="pc-${p.id}" data-k="${k}">
+  <div class="pgrid">
+   <div class="gal"><div class="gin">${p.i.length?`
+    <button class="view" type="button" data-k="${k}" aria-label="${esc(tx(p.i[0][1]))}">${p.i.map((x,j)=>`<img src="img/${x[0]}.webp" alt="${esc(tx(x[1]))}" class="${j?"":"on"}">`).join("")}</button>
+    <div class="gnav"><button class="arr" type="button" data-k="${k}" data-s="-1" aria-label="Previous">‹</button><p class="cap" id="cap-${k}">${esc(tx(p.i[0][1]))}</p><button class="arr" type="button" data-k="${k}" data-s="1" aria-label="Next">›</button></div>
+    <div class="dots">${p.i.map((x,j)=>`<button type="button" data-k="${k}" data-j="${j}" aria-label="${j+1}" class="${j?"":"on"}"></button>`).join("")}</div>`:`<div class="pipe">${pipeSVG(p.pipe,p.id)}</div>`}</div>
+   </div>
+   <div class="info">
+    <div class="tag"><b>${esc(tx(p.tag).split(" · ")[0])}</b><span>${esc(tx(p.tag).split(" · ").slice(1).join(" · "))}</span></div>
+    <h3>${esc(tx(p.t))}</h3>
+    <p class="q">${esc(tx(p.q))}</p>
+    <ul>${tx(p.b).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${p.f.length?`<div class="figs">${p.f.map(x=>`<div><div class="num">${esc(num(x[0]))}</div><span>${esc(tx(x[1]))}</span></div>`).join("")}</div>`:""}
+    <div class="chips">${p.s.map(x=>`<span class="${skill===x?"hit":""}">${esc(x)}</span>`).join("")}</div>
+    ${p.l?`<div class="links"><a href="${p.l}">${esc(STR[L].code)} →</a></div>`:""}
+   </div>
+  </div>
+ </article>`).join("");
+ applyFilter();
+};
+const applyFilter=()=>{
+ const sk=skill?SK.flatMap(g=>g.c).find(c=>c[0]===skill):null;
+ P.forEach(p=>{const show=sk?sk[1].includes(p.id):(filter==="all"||p.cat.includes(filter));document.getElementById("pc-"+p.id).classList.toggle("hide",!show);});
+ document.getElementById("note").innerHTML=sk?`${esc(STR[L].showing)} <b>${esc(skill)}</b> (${sk[1].length})<button type="button" id="reset">${esc(STR[L].reset)}</button>`:"";
+ document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",!skill&&b.dataset.f===filter));
+ document.querySelectorAll(".sg .chips button").forEach(b=>b.classList.toggle("sel",b.dataset.s===skill));
+ document.querySelectorAll(".pc .chips span").forEach(s=>s.classList.toggle("hit",s.textContent===skill));
+};
+const renderSkills=()=>{
+ document.getElementById("sk").innerHTML=SK.map(g=>`<div class="sg rv"><h3><i></i>${esc(g.t)}</h3><p>${esc(tx(g.d))}</p><div class="chips">${g.c.map(c=>`<button type="button" data-s="${esc(c[0])}" ${c[1].length?"":"disabled"}>${esc(c[0])}</button>`).join("")}</div></div>`).join("");
+};
+const renderJourney=()=>{
+ const tl=document.getElementById("tl");tl.querySelectorAll(".ti").forEach(n=>n.remove());
+ tl.insertAdjacentHTML("beforeend",TL.map(t=>`<div class="ti rv"><div class="d">${esc(tx(t[0]))}</div><b>${esc(tx(t[1]))}</b><span>${esc(tx(t[2]))}</span></div>`).join(""));
+ document.getElementById("way").innerHTML=WAY.map(w=>`<div class="rv"><b>${esc(tx(w[0]))}</b><span>${esc(tx(w[1]))}</span></div>`).join("");
+};
+
+/* galleries */
+const G=P.map(()=>({j:0,t:null}));
+const DUR=5200;
+const show=(k,j)=>{const p=P[k];if(!p.i.length)return;const n=p.i.length;j=(j+n)%n;G[k].j=j;const a=document.getElementById("pc-"+p.id);
+ a.querySelectorAll(".view img").forEach((im,x)=>im.classList.toggle("on",x===j));
+ a.querySelector(".view").setAttribute("aria-label",tx(p.i[j][1]));
+ document.getElementById("cap-"+k).textContent=tx(p.i[j][1]);
+ a.querySelectorAll(".dots button").forEach((d,x)=>{d.classList.remove("on","done");void d.offsetWidth;if(x<j)d.classList.add("done");if(x===j)d.classList.add("on")});
+ a.style.setProperty("--dur",DUR+"ms");
+};
+const tick=()=>{P.forEach((p,k)=>{const a=document.getElementById("pc-"+p.id);if(!p.i.length||!a||a.classList.contains("hide")||a.classList.contains("paused"))return;const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;show(k,G[k].j+1)})};
+let gtimer=null;
+const startG=()=>{clearInterval(gtimer);if(!reduce)gtimer=setInterval(tick,DUR)};
+
+document.addEventListener("click",e=>{
+ const f=e.target.closest("#filters button");if(f){filter=f.dataset.f;skill=null;applyFilter();return}
+ if(e.target.id==="reset"){skill=null;filter="all";applyFilter();return}
+ const c=e.target.closest(".sg .chips button");if(c){skill=skill===c.dataset.s?null:c.dataset.s;applyFilter();if(skill)document.getElementById("projects").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+ const ar=e.target.closest(".arr");if(ar){const k=+ar.dataset.k;show(k,G[k].j+ +ar.dataset.s);startG();return}
+ const d=e.target.closest(".dots button");if(d){show(+d.dataset.k,+d.dataset.j);startG();return}
+ const v=e.target.closest(".view");if(v){const k=+v.dataset.k,x=P[k].i[G[k].j],bx=document.getElementById("box");document.getElementById("boxImg").src=`img/${x[0]}.webp`;document.getElementById("boxImg").alt=tx(x[1]);document.getElementById("boxCap").textContent=tx(x[1]);try{bx.showModal()}catch(err){bx.setAttribute("open","")}return}
+});
+document.getElementById("box").addEventListener("click",e=>{if(e.target.id==="box")e.target.close()});
+document.getElementById("plist").addEventListener("pointermove",e=>{const a=e.target.closest(".pc");if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px")});
+document.getElementById("plist").addEventListener("pointerover",e=>{const a=e.target.closest(".pc");if(a)a.classList.add("paused")});
+document.getElementById("plist").addEventListener("pointerout",e=>{const a=e.target.closest(".pc");if(a&&!a.contains(e.relatedTarget))a.classList.remove("paused")});
+
+/* role typing */
+let ri=0,rt=null;
+const rot=document.getElementById("rot");
+const typeRole=()=>{clearTimeout(rt);const words=STR[L].roles;if(reduce){rot.textContent=words[0];return}
+ const w=words[ri%words.length];let n=0,del=false;
+ const step=()=>{if(!del){n++;rot.textContent=w.slice(0,n);if(n>=w.length){del=true;rt=setTimeout(step,2200);return}rt=setTimeout(step,55)}
+  else{n--;rot.textContent=w.slice(0,n);if(n<=0){ri++;rt=setTimeout(typeRole,350);return}rt=setTimeout(step,28)}};
+ step();};
+
+/* count-up */
+const counted=new WeakSet();
+const countUp=el=>{if(counted.has(el))return;counted.add(el);const to=+el.dataset.to,d=+(el.dataset.d||0);if(reduce){el.textContent=num(to.toFixed(d));return}
+ const t0=performance.now(),dur=1400;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;el.textContent=num((to*e).toFixed(d));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){countUp(en.target);io.unobserve(en.target)}}),{threshold:.5});
+document.querySelectorAll("#stats .num").forEach(n=>io.observe(n));
+
+/* schema with flowing data */
+const fig=document.getElementById("schema"),svg=fig.querySelector("svg");
+let paths=[],packets=[],raf=null,hot=null;
+const draw=()=>{
+ const W=fig.clientWidth,H=fig.clientHeight,narrow=W<560;
+ const cw=narrow?Math.min(W-8,290):Math.min(270,W*.34),ch=narrow?118:136;
+ const cx=W/2,cy=narrow?ch/2+4:H/2;
+ const nw=narrow?(W-28)/2:Math.min(210,W*.27),nh=narrow?118:116;
+ let pos;
+ if(narrow){const top=ch+44,gap=(H-top-3*nh)/2;pos=dims.map((d,i)=>({x:(i%2)*(nw+28),y:top+Math.floor(i/2)*(nh+gap)}))}
+ else{const gy=(H-3*nh)/2;pos=dims.map((d,i)=>({x:i<3?0:W-nw,y:(i%3)*(nh+gy)}))}
+ let s=`<defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#3d63ff"/><stop offset="1" stop-color="#6f8cff"/></linearGradient></defs>`;
+ const P2=[];
+ pos.forEach((p,i)=>{const ex=narrow?(i%2?p.x:p.x+nw):(i<3?p.x+nw:p.x),ey=p.y+nh/2;
+  const sx=narrow?cx:(i<3?cx-cw/2:cx+cw/2),sy=narrow?cy+ch/2:cy;
+  const d=narrow?`M${ex},${ey} L${sx},${ey} L${sx},${sy}`:`M${ex},${ey} C${(sx+ex)/2},${ey} ${(sx+ex)/2},${sy} ${sx},${sy}`;
+  P2.push(d);
+  s+=`<path class="edge" data-i="${i}" style="animation-delay:${i*.12}s" d="${d}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>`;});
+ s+=`<g id="pk"></g>`;
+ s+=`<rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" rx="14" fill="#ffffff"/>`;
+ s+=`<path d="M${cx-cw/2},${cy-ch/2+14} a14,14 0 0 1 14,-14 h${cw-28} a14,14 0 0 1 14,14 v20 h${-cw} z" fill="url(#gf)"/>`;
+ s+=`<text x="${cx-cw/2+16}" y="${cy-ch/2+23}" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="14">${STR[L].fact}</text>`;
+ s+=`<circle cx="${cx+cw/2-18}" cy="${cy-ch/2+17}" r="4" fill="#3ee08f"/>`;
+ STR[L].factRows.forEach((r,j)=>{s+=`<text x="${cx-cw/2+16}" y="${cy-ch/2+62+j*24}" fill="#0b0f1e" font-family="${j?"Inter":"Space Grotesk"},sans-serif" font-size="${j?13.5:18}" font-weight="${j?400:700}">${esc(r)}</text>`});
+ dims.forEach((d,i)=>{const p=pos[i];
+  s+=`<g class="node" data-id="${d.id}" data-i="${i}" tabindex="0" role="link" aria-label="${esc(tx(d.t))}" style="cursor:pointer">`;
+  s+=`<rect x="${p.x}" y="${p.y}" width="${nw}" height="${nh}" rx="12" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)"/>`;
+  s+=`<text x="${p.x+14}" y="${p.y+24}" fill="#ff8a78" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="13">dim_${d.id}</text>`;
+  s+=`<text x="${p.x+14}" y="${p.y+45}" fill="#fff" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="${narrow?14:15}">${esc(tx(d.t))}</text>`;
+  d.f.forEach((f,j)=>{s+=`<text x="${p.x+14}" y="${p.y+68+j*17}" fill="rgba(255,255,255,.72)" font-family="Inter,sans-serif" font-size="13">${esc(f)}</text>`});
+  s+=`</g>`;});
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+ paths=[...svg.querySelectorAll("path.edge")].map(p=>({el:p,len:p.getTotalLength()}));
+ packets=[];for(let i=0;i<paths.length;i++)for(let k=0;k<2;k++)packets.push({i,o:Math.random(),v:.0018+Math.random()*.0016});
+ const g=svg.querySelector("#pk");g.innerHTML=packets.map(()=>`<circle r="3.2" fill="#ff5d47"/>`).join("");
+ packets.forEach((pk,n)=>pk.el=g.children[n]);
+ if(reduce)packets.forEach(pk=>pk.el.setAttribute("opacity",0));
+};
+const loop=()=>{packets.forEach(pk=>{pk.o+=pk.v*(hot===null||hot===pk.i?1:.35);if(pk.o>1)pk.o-=1;const P0=paths[pk.i];if(!P0)return;const pt=P0.el.getPointAtLength(pk.o*P0.len);pk.el.setAttribute("cx",pt.x);pk.el.setAttribute("cy",pt.y);pk.el.setAttribute("opacity",hot===null||hot===pk.i?1:.3)});raf=requestAnimationFrame(loop)};
+const roS=new ResizeObserver(draw);roS.observe(fig);
+if(!reduce){const vis=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){if(!raf)raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf);raf=null}})});vis.observe(fig)}
+const highlight=i=>{hot=i;svg.querySelectorAll("path.edge").forEach(p=>p.setAttribute("stroke",i!==null&&+p.dataset.i===i?"#ff8a78":"rgba(255,255,255,.28)"));svg.querySelectorAll(".node rect").forEach((r,x)=>r.setAttribute("stroke",x===i?"#ff8a78":"rgba(255,255,255,.22)"))};
+svg.addEventListener("pointerover",e=>{const n=e.target.closest(".node");highlight(n?+n.dataset.i:null)});
+svg.addEventListener("pointerleave",()=>highlight(null));
+const goDim=id=>{const map={bi:"Power BI",de:"ETL / ELT",ml:"scikit-learn",dl:"PyTorch",nlp:"Graph-RAG",ops:"Docker"};skill=map[id];applyFilter();document.getElementById("projects").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(n)goDim(n.dataset.id)});
+svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goDim(n.dataset.id)}});
+
+/* nav, progress, timeline fill */
+const nav=document.getElementById("nav"),bar=document.getElementById("bar"),fb=document.getElementById("fillbar"),tl=document.getElementById("tl");
+const secs=["projects","skills","journey","contact"];
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?y/h*100:0)+"%";nav.classList.toggle("on",y>40);
+ const r=tl.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height));fb.style.height=(p*(r.height-12))+"px";
+ let cur=null;secs.forEach(id=>{const s=document.getElementById(id);if(s.getBoundingClientRect().top<innerHeight*.4)cur=id});
+ document.querySelectorAll(".nav a.l").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+cur));};
+addEventListener("scroll",onScroll,{passive:true});
+
+/* language */
+const setLang=l=>{L=l;try{localStorage.setItem("sj-lang",l)}catch(e){}
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-i]").forEach(el=>{const v=STR[l][el.dataset.i];if(typeof v==="string")el.textContent=v});
+ document.getElementById("bEN").setAttribute("aria-pressed",l==="en");document.getElementById("bFR").setAttribute("aria-pressed",l==="fr");
+ document.querySelectorAll("#stats .num").forEach(n=>{if(counted.has(n)||reduce)n.textContent=num((+n.dataset.to).toFixed(+(n.dataset.d||0)))});
+ renderProjects();renderSkills();renderJourney();draw();ri=0;typeRole();G.forEach(g=>g.j=0);P.forEach((p,k)=>{if(p.i.length)show(k,0)});startG();onScroll();};
+document.getElementById("bEN").addEventListener("click",()=>setLang("en"));
+document.getElementById("bFR").addEventListener("click",()=>setLang("fr"));
+document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("soufienjenzi09@gmail.com");e.target.textContent=STR[L].copied}catch(err){e.target.textContent="soufienjenzi09@gmail.com"}});
+
+setLang(L);
+}
+</script>
+</body>
+</html>
