@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture de LoungeFlow</title>
+<meta name="description" content="LoungeFlow, logiciel de caisse et de gestion pour cafés et lounges : architecture animée. Projet professionnel de Sofien Jenzi, conçu, développé, testé et déployé.">
+<meta name="author" content="Sofien Jenzi">
+<meta name="claude:search" content="Schéma animé de l’application de caisse LoungeFlow pour cafés et lounges : tablettes, PC de caisse, postes bar, cuisine et chicha, données, assistant IA, prévisions, mises à jour et licence. On suit une commande étape par étape, avec lecture, pause et choix de l’étape. Diagramme d’architecture, explication animée, schéma de flux de données.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4ec,#15100e);--panel:light-dark(#fffbf6,#211915);--zone:light-dark(#f4e7d9,#1c1513);
+--line:light-dark(#e2c9b0,#4a3932);--ink:light-dark(#3b2620,#f4e7d9);--soft:light-dark(#7d6157,#bba59a);
+--acc:light-dark(#8b3a2b,#e08b6f);--onacc:light-dark(#fff,#1c1210);--wire:light-dark(#dcc3aa,#3f302a);
+--alert:light-dark(#c62f2f,#ff6b6b);--band:light-dark(#3d1a14,#2a1511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fbf4ec;padding-block:clamp(22px,3vw,40px)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 6px;color:#e9d3bd;text-decoration:none;font-size:15px}.back:hover{text-decoration:underline}
+footer a{color:var(--acc)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;color:#e9d3bd}
+.mark{flex:none;width:34px;height:34px;border-radius:10px;background:#a94b34;color:#fff;display:grid;place-items:center;font:700 15px/1 'Playfair Display',Georgia,serif}
+h1{font:700 clamp(32px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:16px 0 10px;max-width:20ch}
+header p{margin:0;max-width:64ch;font-size:17px;color:#e9d3bd}
+main.band{padding-top:24px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1080px){.stage{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+figure{margin:0}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:600px;height:auto}
+@media(max-width:760px){main.band{padding-left:16px;padding-right:16px}}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step{font-size:14px;color:var(--soft)}
+.cap h2{font-size:22px;line-height:1.2;margin:4px 0 10px}
+.cap p{margin:0;min-height:7.5em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:500 15px Poppins,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--onacc);cursor:pointer}
+button.ghost,.chips button{background:transparent;color:var(--ink);border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px}
+.alt{background:var(--zone)}
+section h2{font:700 clamp(28px,3.6vw,40px)/1.1 'Playfair Display',Georgia,serif;margin:0 0 10px;max-width:24ch}
+section .lead{margin:0 0 24px;max-width:66ch;color:var(--soft);font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));column-gap:32px}
+.fig{padding:18px 0;border-top:1px solid var(--line)}
+.fig b{display:block;font:700 clamp(32px,4vw,44px)/1.05 'Playfair Display',Georgia,serif;color:var(--acc)}
+.fig span{display:block;margin-top:6px;color:var(--soft)}
+.layer{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.layer h3{margin:0;font-size:17px}
+.layer p{margin:0;max-width:70ch}
+@media(max-width:640px){.layer{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:14px;color:var(--soft);padding-block:24px}
+/* schéma */
+.z rect{fill:var(--zone)}.alt-z{fill:var(--bg)}
+.z text,.zn{fill:var(--soft);font:600 14px Poppins,sans-serif}.zn{font-weight:400;font-size:13px}
+.w{fill:none;stroke:var(--wire);stroke-width:2}
+.w.live{stroke:var(--acc);stroke-width:3}
+.w.cut{stroke:var(--alert);stroke-dasharray:7 7}
+.n{transition:opacity .4s}.n.off{opacity:.35}
+.n rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.n.on rect{stroke:var(--acc);stroke-width:2.5}
+.ic{color:var(--acc)}
+.l{font:600 16px Poppins,sans-serif;fill:var(--ink)}.ln,.lr{font-size:15px}
+.s{font:13px Poppins,sans-serif;fill:var(--soft)}
+.dot{fill:var(--acc)}.halo{fill:var(--acc);opacity:.22}
+.pill rect{fill:var(--ink)}.pill text{fill:var(--bg);font:600 13px Poppins,sans-serif}
+.bub{transition:opacity .3s}.bub rect{fill:var(--acc)}.bub text{fill:var(--onacc);font:600 13px Poppins,sans-serif}
+.x line{stroke:var(--alert);stroke-width:4;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.n,.bub{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <a class="back" href="../">← Portfolio de Sofien Jenzi</a>
+    <div class="brand"><span class="mark">LF</span>LoungeFlow · logiciel de caisse pour cafés et lounges · projet professionnel de Sofien Jenzi</div>
+    <h1>Comment LoungeFlow fait tourner le café</h1>
+    <p>Suivez une commande de la tablette jusqu’au rapport du soir : à chaque étape, le schéma montre quel appareil parle à quel autre.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in stage">
+    <figure>
+      <div class="scroll">
+        <svg id="map" viewBox="0 0 1000 640" role="img" aria-label="Schéma de LoungeFlow : les tablettes et le poste relié de la salle se connectent par le Wi-Fi au serveur du PC de caisse, qui envoie les bons aux postes bar, cuisine et chicha, garde les données, fait tourner l’assistant IA et les prévisions, et communique avec les mises à jour, les licences, les emails et la sauvegarde externe.">
+          <defs>
+            <symbol id="i-tab" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="3"/></g><rect x="7" y="10" width="18" height="12" rx="1.5" fill="currentColor" opacity=".25"/></symbol>
+            <symbol id="i-pc" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="17" rx="2"/><path d="M12 27h8M16 22v5"/></g></symbol>
+            <symbol id="i-srv" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="22" height="10" rx="2"/><rect x="5" y="18" width="22" height="10" rx="2"/></g><circle cx="10" cy="9" r="1.6" fill="currentColor"/><circle cx="10" cy="23" r="1.6" fill="currentColor"/></symbol>
+            <symbol id="i-disk" viewBox="0 0 32 32"><path d="M4 9h9l3 3h12v14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-printer" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 12V4h14v8"/><rect x="4" y="12" width="24" height="10" rx="2"/><path d="M9 19h14v9H9z"/></g></symbol>
+            <symbol id="i-db" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></g></symbol>
+            <symbol id="i-chat" viewBox="0 0 32 32"><path d="M5 6h22v15H14l-6 5v-5H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="13.5" r="1.6" fill="currentColor"/><circle cx="16" cy="13.5" r="1.6" fill="currentColor"/><circle cx="21" cy="13.5" r="1.6" fill="currentColor"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27h24"/><polyline points="5,22 11,15 17,19 27,7"/><path d="M22 7h5v5"/></g></symbol>
+            <symbol id="i-station" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="16" height="12" rx="2"/><path d="M11 18v5M7 23h8"/><rect x="21" y="10" width="8" height="6"/><path d="M22 16v9h6v-9"/></g></symbol>
+            <symbol id="i-up" viewBox="0 0 32 32"><path d="M16 4v14M10 12l6 6 6-6M5 21v6h22v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="i-key" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="16" r="6"/><path d="M17 16h11M24 16v5M28 16v4"/></g></symbol>
+            <symbol id="i-mail" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M5 9l11 8 11-8"/></g></symbol>
+            <symbol id="i-usb" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 4h10v9H11z"/><rect x="8" y="13" width="16" height="15" rx="3"/><path d="M14 7v2M18 7v2"/></g></symbol>
+          </defs>
+        </svg>
+      </div>
+      <figcaption>Les appareils de la salle, le PC de la caisse et ses services, les postes de préparation, et ce qui sort du PC. Montants et numéros : exemples de démonstration.</figcaption>
+    </figure>
+
+    <aside class="cap">
+      <div class="step" id="step">Étape 1 sur 9</div>
+      <h2 id="ttl">Une commande part de la tablette</h2>
+      <p id="desc">Le serveur touche la table 12, ajoute deux express et envoie. La tablette l’affiche tout de suite. Le PC de la caisse écrit d’abord l’action dans son journal, sur le disque, puis la diffuse à tous les appareils en moins d’une seconde.</p>
+      <div class="ctl">
+        <button id="prev" class="ghost" type="button">Précédent</button>
+        <button id="play" type="button">Pause</button>
+        <button id="next" class="ghost" type="button">Suivant</button>
+      </div>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="chips" id="chips"></div>
+    </aside>
+  </div>
+</main>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Tout tourne dans le café, sur le PC de la caisse</h2>
+    <p class="lead">Internet ne sert qu’aux mises à jour, à la licence, aux emails et, si vous le voulez, à la sauvegarde dans le nuage. Le service, lui, n’en dépend pas.</p>
+    <div class="figs">
+      <div class="fig"><b>&lt; 1 s</b><span>pour qu’une action arrive sur tous les appareils</span></div>
+      <div class="fig"><b>30 jours</b><span>de copies complètes gardées sur le PC, une par jour</span></div>
+      <div class="fig"><b>0</b><span>question de l’assistant IA envoyée sur Internet : tout reste sur le PC</span></div>
+      <div class="fig"><b>6 chiffres</b><span>le code qui associe un nouvel appareil, valable 10 minutes</span></div>
+      <div class="fig"><b>4 h</b><span>entre deux recherches de mise à jour, installée au clic de l’administrateur</span></div>
+      <div class="fig"><b>3 langues</b><span>français, anglais et arabe, écrit de droite à gauche</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Sous le capot</h2>
+    <p class="lead">Les mêmes règles métier tournent sur chaque tablette et sur le serveur : une action est jouée à l’identique partout.</p>
+    <div class="layer"><h3>Écrans</h3><p>React 19, Vite, TypeScript, Tailwind CSS, Zustand. Chaque appareil garde ses données (IndexedDB) et s’ouvre sans réseau (service worker).</p></div>
+    <div class="layer"><h3>Synchronisation</h3><p>Serveur Node.js et WebSocket. Chaque action est écrite dans un journal puis rejouée dans le même ordre partout ; l’heure du serveur fait foi.</p></div>
+    <div class="layer"><h3>Application Windows</h3><p>Electron : le serveur tourne dans l’application du PC principal, avec l’impression directe ESC/POS sur les imprimantes de tickets. Un 2e PC devient poste relié.</p></div>
+    <div class="layer"><h3>Données</h3><p>Journal et fichiers d’état, copies quotidiennes ; PostgreSQL 16 pour le journal, l’état complet et l’entrepôt des ventes en étoile ; sauvegarde externe vérifiée, chiffrable en AES-256-GCM.</p></div>
+    <div class="layer"><h3>Intelligence</h3><p>Ollama (llama 3.2) en local pour l’assistant ; Python, FastAPI et modèles de prévision pour les ventes, le stock et les ventes inhabituelles.</p></div>
+    <div class="layer"><h3>En ligne</h3><p>GitHub pour les installateurs ; service de licences (Render, emails Brevo) ; emails des rapports X et Z.</p></div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">LoungeFlow 0.3.4 · projet professionnel de Sofien Jenzi, conçu, développé, testé et déployé · schéma établi à partir du code de l’application · <a href="../#pc-lounge">retour au portfolio</a></div></footer>
+
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+const svg = $('map');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const txt = (parent, x, y, s, cls, anchor) => { const t = mk('text', { x, y, class: cls }, parent); if (anchor) t.setAttribute('text-anchor', anchor); t.textContent = s; return t; };
+
+const Z = [[16, 16, 290, 608, 'Salle · Wi-Fi du café'], [330, 16, 330, 608, 'PC caisse principale'], [690, 16, 294, 310, 'Postes de préparation'], [690, 342, 294, 282, 'Hors du PC']];
+const N = [
+  ['tab1', 40, 70, 242, 104, 'tab', 'Tablette serveur', 'prend les commandes'],
+  ['tab2', 40, 238, 242, 104, 'tab', 'Tablette gérant', 'caisse, rapports, IA'],
+  ['rel', 40, 406, 242, 104, 'pc', 'Poste relié (2e PC)', 'même caisse en direct'],
+  ['srv', 350, 70, 290, 126, 'srv', 'Serveur LoungeFlow', 'synchro en direct · journal'],
+  ['data', 350, 224, 136, 96, 'disk', 'Données', 'copies 30 jours'],
+  ['prt', 504, 224, 136, 96, 'printer', 'Imprimante', 'ticket client'],
+  ['pg', 350, 348, 290, 88, 'db', 'PostgreSQL', 'journal · entrepôt des ventes'],
+  ['ia', 350, 464, 136, 136, 'chat', 'Assistant IA', 'Ollama, sur le PC'],
+  ['ml', 504, 464, 136, 136, 'chart', 'Prévisions', 'Python · ML'],
+  ['bar', 710, 70, 254, 72, 'station', 'Bar', 'bon imprimé · écran'],
+  ['cui', 710, 154, 254, 72, 'station', 'Cuisine', 'bon imprimé · écran'],
+  ['chi', 710, 238, 254, 72, 'station', 'Chicha', 'bon imprimé · écran'],
+  ['gh', 710, 386, 254, 50, 'up', 'Mises à jour', 'GitHub · toutes les 4 h'],
+  ['lic', 710, 446, 254, 50, 'key', 'Licences', 'service en ligne'],
+  ['mail', 710, 506, 254, 50, 'mail', 'Rapport Z par email', 'téléphone du gérant'],
+  ['bak', 710, 566, 254, 50, 'usb', 'Sauvegarde externe', 'OneDrive · clé USB'],
+].map(([id, x, y, w, h, ic, l, s]) => ({ id, x, y, w, h, ic, l, s }));
+const W = {
+  t1: 'M282 122 C316 122 316 104 350 104',
+  t2: 'M282 290 C318 290 314 134 350 134',
+  rl: 'M282 458 C322 458 312 164 350 164',
+  da: 'M418 196 L418 224', pr: 'M572 196 L572 224', pg: 'M495 196 L495 348',
+  ia: 'M418 436 L418 464', ml: 'M572 436 L572 464',
+  iaS: 'M350 532 C334 532 334 184 350 184',
+  mlS: 'M640 532 C666 532 666 212 620 196',
+  bar: 'M640 88 C676 88 674 106 710 106', cui: 'M640 112 C680 112 670 190 710 190', chi: 'M640 136 C684 136 666 274 710 274',
+  gh: 'M640 152 C690 152 672 411 710 411', lic: 'M640 164 C694 164 668 471 710 471',
+  mail: 'M640 176 C698 176 664 531 710 531', bak: 'M640 188 C702 188 660 591 710 591',
+};
+// f : [fil, départ (s), étiquette, sens inverse] · b : [appareil, texte, apparition (s), disparition (s)]
+const S = [
+  { k: 'Commande', t: 'Une commande part de la tablette', d: 'Le serveur touche la table 12, ajoute deux express et envoie. La tablette l’affiche tout de suite. Le PC de la caisse écrit d’abord l’action dans son journal, sur le disque, puis la diffuse à tous les appareils en moins d’une seconde.',
+    on: ['tab1', 'srv', 'data', 'tab2', 'rel'], dur: 5.5,
+    f: [['t1', 0, 'Table 12 · 2 express'], ['da', 1.5], ['t2', 2.2, '', 1], ['rl', 2.2, '', 1]],
+    b: [['tab1', 'Commande envoyée', 0.3], ['data', 'Écrite sur le disque', 1.8], ['tab2', 'Affichée en moins d’1 s', 3.4]] },
+  { k: 'Postes', t: 'Chaque poste reçoit son bon', d: 'Les boissons partent au bar, les plats en cuisine, la chicha au poste chicha. Le bon s’imprime tout seul sur l’imprimante de tickets du poste et s’affiche à son écran. La commande est prête dès l’envoi : rien à confirmer.',
+    on: ['srv', 'bar', 'cui', 'chi'], dur: 4.5,
+    f: [['bar', 0], ['cui', 0.3], ['chi', 0.6]],
+    b: [['bar', 'Bon imprimé', 1.5], ['cui', 'Bon imprimé', 1.8], ['chi', 'Bon imprimé', 2.1]] },
+  { k: 'Encaissement', t: 'L’addition, puis le ticket', d: 'Espèces, carte ou crédit client, en une fois ou par personne. Le paiement est rattaché à la caisse de l’employé, et le ticket client sort sur l’imprimante de la caisse avec une numérotation continue (C1-000123).',
+    on: ['tab1', 'srv', 'data', 'prt'], dur: 5,
+    f: [['t1', 0, 'Paiement · 21,500 DT'], ['da', 1.5], ['pr', 1.5]],
+    b: [['srv', 'Caisse de l’employé', 1.6], ['prt', 'Ticket C1-000123', 2.9]] },
+  { k: 'Hors ligne', t: 'Le Wi-Fi coupe ? Le service continue', d: 'Wi-Fi coupé ou PC éteint : les tablettes continuent de prendre commandes et paiements. Le badge affiche « Hors ligne · 3 en attente », et tout part seul au retour de la connexion, dans l’ordre.',
+    on: ['tab1', 'srv'], dur: 7, cut: [0, 3.2],
+    f: [['t1', 3.4], ['t1', 3.75], ['t1', 4.1]],
+    b: [['tab1', 'Hors ligne · 3 en attente', 0.3, 3.3], ['srv', 'Wi-Fi coupé', 0.3, 3.3], ['tab1', 'Synchronisé', 5.4]] },
+  { k: 'Données', t: 'Rien ne se perd', d: 'Chaque action est écrite sur le disque avant d’être diffusée : une coupure de courant ne fait rien perdre. Le PC garde une copie complète par jour pendant 30 jours, PostgreSQL tient le journal des actions, et une sauvegarde externe part vers OneDrive, Google Drive ou une clé USB, chiffrée si vous le voulez.',
+    on: ['srv', 'data', 'pg', 'bak'], dur: 5,
+    f: [['da', 0], ['pg', 0.5], ['bak', 1.1]],
+    b: [['data', '1 copie par jour', 1.4], ['pg', 'État complet toutes les 30 min', 1.9], ['bak', 'Après chaque Z · chiffrée', 2.6]] },
+  { k: 'Assistant IA', t: 'Une question, une réponse chiffrée', d: 'Le gérant pose sa question en français, en anglais ou en arabe. Les chiffres viennent de requêtes SQL exactes sur l’entrepôt des ventes (PostgreSQL) ; le modèle local, Ollama, ne fait que rédiger. Les questions courantes reçoivent leur total directement en SQL. Rien ne part sur Internet.',
+    on: ['tab2', 'srv', 'pg', 'ia'], dur: 7,
+    f: [['t2', 0, 'Ventes d’hier ?'], ['pg', 1.4], ['ia', 2.4], ['iaS', 3.2], ['t2', 4.4, '', 1]],
+    b: [['pg', 'Calcul SQL exact', 1.9], ['ia', 'Rédigée sur le PC', 2.9], ['tab2', 'Ventes d’hier : 1 248,500 DT', 5.6]] },
+  { k: 'Prévisions', t: 'Demain, déjà prévu', d: 'Le service de prévisions (Python, machine learning) apprend sur l’historique des ventes : ventes attendues par produit, stock à commander, ventes inhabituelles signalées. Il tourne sur le PC et s’active d’un bouton dans l’écran Prévisions.',
+    on: ['pg', 'ml', 'srv', 'tab2'], dur: 5.5,
+    f: [['ml', 0], ['mlS', 1.0], ['t2', 2.4, '', 1]],
+    b: [['ml', 'Ventes de demain', 1.4], ['tab2', 'Stock à commander', 3.6]] },
+  { k: 'Clôture Z', t: 'Le soir, le rapport arrive sur le téléphone', d: 'La clôture Z termine la journée de service, qui s’arrête à 5 h du matin : le service de nuit compte pour la veille. Le rapport part par email au gérant, et une copie des données est faite à chaque clôture.',
+    on: ['tab2', 'srv', 'mail', 'data'], dur: 5,
+    f: [['t2', 0, 'Clôture Z'], ['mail', 1.4], ['da', 1.4]],
+    b: [['data', 'Copie de clôture', 2.6], ['mail', 'Rapport Z reçu', 2.8]] },
+  { k: 'Mises à jour', t: 'Mises à jour et licence, sans déplacement', d: 'Le PC cherche les nouvelles versions au démarrage puis toutes les 4 heures, et les télécharge en arrière-plan ; rien ne s’installe sans le clic de l’administrateur. La licence (essai de 14 jours, puis abonnement) est validée par le vendeur depuis un email, et la caisse se débloque seule.',
+    on: ['gh', 'lic', 'srv'], dur: 6.5,
+    f: [['gh', 0, 'Version 0.3.4', 1], ['lic', 1.8, 'Demande'], ['lic', 3.4, 'Validée', 1]],
+    b: [['srv', 'Installer : clic de l’admin', 1.6], ['lic', 'Approuvée depuis l’email', 4.6]] },
+];
+
+// Dessin fixe : zones, fils, appareils
+const gz = mk('g', {}, svg);
+for (const [x, y, w, h, l] of Z) { const g = mk('g', { class: 'z' }, gz); mk('rect', { x, y, width: w, height: h, rx: 22 }, g); txt(g, x + 18, y + 28, l); }
+txt(gz, 36, 560, 'Chaque appareil est associé', 'zn');
+txt(gz, 36, 580, 'par un code à 6 chiffres.', 'zn');
+const gw = mk('g', {}, svg);
+const wires = {};
+for (const k in W) wires[k] = mk('path', { d: W[k], class: 'w' }, gw);
+const gn = mk('g', {}, svg);
+const nodes = {};
+for (const n of N) {
+  const g = mk('g', { class: 'n' }, gn);
+  nodes[n.id] = g;
+  mk('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: n.h <= 56 ? 12 : 16 }, g);
+  const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+  if (n.h <= 56) {
+    mk('use', { href: '#i-' + n.ic, x: n.x + 12, y: cy - 12, width: 24, height: 24, class: 'ic' }, g);
+    txt(g, n.x + 46, cy - 3, n.l, 'l lr');
+    txt(g, n.x + 46, cy + 15, n.s, 's');
+  } else if (n.w <= 140) {
+    const top = n.y + (n.h - 82) / 2;
+    mk('use', { href: '#i-' + n.ic, x: cx - 16, y: top, width: 32, height: 32, class: 'ic' }, g);
+    txt(g, cx, top + 58, n.l, 'l ln', 'middle');
+    txt(g, cx, top + 78, n.s, 's', 'middle');
+  } else {
+    mk('use', { href: '#i-' + n.ic, x: n.x + 16, y: cy - 17, width: 34, height: 34, class: 'ic' }, g);
+    txt(g, n.x + 62, cy - 3, n.l, 'l');
+    txt(g, n.x + 62, cy + 17, n.s, 's');
+  }
+}
+const mid = wires.t1.getPointAtLength(wires.t1.getTotalLength() / 2);
+const cutX = mk('g', { class: 'x', transform: `translate(${mid.x} ${mid.y})` }, svg);
+mk('line', { x1: -8, y1: -8, x2: 8, y2: 8 }, cutX);
+mk('line', { x1: 8, y1: -8, x2: -8, y2: 8 }, cutX);
+cutX.style.display = 'none';
+const gd = mk('g', {}, svg);
+const gb = mk('g', {}, svg);
+
+// Étapes
+let i = 0, t0 = performance.now(), play = !reduce, fl = [], bs = [];
+const chips = $('chips');
+chips.innerHTML = S.map((s, n) => `<button type="button" data-n="${n}" aria-pressed="false">${s.k}</button>`).join('');
+const playBtn = $('play');
+if (reduce) playBtn.hidden = true;
+const bar = $('bar');
+const nodeOf = (id) => N.find((n) => n.id === id);
+
+function build() {
+  const s = S[i];
+  for (const n of N) nodes[n.id].setAttribute('class', 'n ' + (s.on.includes(n.id) ? 'on' : 'off'));
+  const live = new Set(s.f.map((f) => f[0]));
+  for (const k in wires) wires[k].setAttribute('class', 'w' + (live.has(k) ? ' live' : ''));
+  gd.replaceChildren();
+  gb.replaceChildren();
+  fl = s.f.map(([k, at, lab, rev]) => {
+    const path = wires[k];
+    const g = mk('g', {}, gd);
+    mk('circle', { r: 12, class: 'halo' }, g);
+    mk('circle', { r: 6, class: 'dot' }, g);
+    if (lab) {
+      const p = mk('g', { class: 'pill' }, g);
+      const r = mk('rect', { y: -40, height: 24, rx: 12 }, p);
+      const w = txt(p, 0, -23.5, lab, '', 'middle').getComputedTextLength() + 22;
+      r.setAttribute('x', -w / 2);
+      r.setAttribute('width', w);
+    }
+    g.style.display = 'none';
+    return { g, path, len: path.getTotalLength(), at, rev: !!rev };
+  });
+  bs = s.b.map(([id, text, at, until]) => {
+    const n = nodeOf(id);
+    const g = mk('g', { class: 'bub' }, gb);
+    const r = mk('rect', { y: n.y - 16, height: 24, rx: 12 }, g);
+    const t = txt(g, 0, n.y + 0.5, text);
+    // Largeur mesurée sur le texte réel (Poppins est plus large qu'une estimation)
+    const w = t.getComputedTextLength() + 24;
+    const x = Math.max(8, Math.min(992 - w, n.x + n.w + 6 - w));
+    r.setAttribute('x', x);
+    r.setAttribute('width', w);
+    t.setAttribute('x', x + 12);
+    g.style.opacity = 0;
+    return { g, at, until };
+  });
+  $('step').textContent = `Étape ${i + 1} sur ${S.length}`;
+  $('ttl').textContent = s.t;
+  $('desc').textContent = s.d;
+  for (const b of chips.children) b.setAttribute('aria-pressed', String(Number(b.dataset.n) === i));
+  draw(reduce ? (s.cut ? 1.5 : 99) : 0);
+}
+
+function draw(t) {
+  const s = S[i];
+  for (const f of fl) {
+    const p = (t - f.at) / 1.4;
+    const on = !reduce && p > 0 && p < 1;
+    f.g.style.display = on ? '' : 'none';
+    if (on) {
+      const e = p < 0.5 ? 2 * p * p : 1 - ((-2 * p + 2) ** 2) / 2;
+      const pt = f.path.getPointAtLength((f.rev ? 1 - e : e) * f.len);
+      f.g.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    }
+  }
+  for (const b of bs) b.g.style.opacity = t >= b.at && (b.until == null || t < b.until) ? 1 : 0;
+  const cut = !!s.cut && t >= s.cut[0] && t < s.cut[1];
+  wires.t1.classList.toggle('cut', cut);
+  cutX.style.display = cut ? '' : 'none';
+  bar.style.transform = `scaleX(${Math.min(1, t / (s.dur + 1.2))})`;
+}
+
+function show(n) { i = (n + S.length) % S.length; t0 = performance.now(); build(); }
+function setPlay(v) { play = v; playBtn.textContent = play ? 'Pause' : 'Lecture'; }
+function tick(now) {
+  const span = S[i].dur + 1.2;
+  let t = (now - t0) / 1000;
+  if (t >= span) { if (play) { show(i + 1); t = 0; } else { t0 = now; t = 0; } }
+  draw(t);
+  requestAnimationFrame(tick);
+}
+
+$('prev').addEventListener('click', () => { setPlay(false); show(i - 1); });
+$('next').addEventListener('click', () => { setPlay(false); show(i + 1); });
+playBtn.addEventListener('click', () => setPlay(!play));
+chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setPlay(false); show(Number(b.dataset.n)); } });
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { setPlay(false); show(i + 1); }
+  if (e.key === 'ArrowLeft') { setPlay(false); show(i - 1); }
+});
+
+build();
+// Les étiquettes sont mesurées : on les refait une fois la police chargée
+document.fonts?.ready.then(() => { const t = performance.now() - t0; build(); t0 = performance.now() - t; });
+if (!reduce) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
